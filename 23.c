@@ -1,6 +1,5 @@
 #include <stdlib.h>
 
-// Definição padrão do LeetCode:
 struct ListNode { int val; struct ListNode *next; };
 
 static struct ListNode* mergeTwo(struct ListNode* a, struct ListNode* b){
@@ -14,12 +13,15 @@ static struct ListNode* mergeTwo(struct ListNode* a, struct ListNode* b){
     return dummy.next;
 }
 
+static struct ListNode* mergeRange(struct ListNode** lists, int l, int r){
+    if (l > r) return NULL;
+    if (l == r) return lists[l];
+    int m = l + (r - l)/2;
+    struct ListNode* L = mergeRange(lists, l, m);
+    struct ListNode* R = mergeRange(lists, m+1, r);
+    return mergeTwo(L, R);
+}
+
 struct ListNode* mergeKLists(struct ListNode** lists, int listsSize){
-    if (listsSize == 0) return NULL;
-    // Versão inicial: mescla sequencialmente (O(kN))
-    struct ListNode* cur = NULL;
-    for (int i = 0; i < listsSize; ++i){
-        cur = mergeTwo(cur, lists[i]);
-    }
-    return cur;
+    return mergeRange(lists, 0, listsSize-1);
 }
