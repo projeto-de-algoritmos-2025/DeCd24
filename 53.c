@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <limits.h>
 
 static int max(int a, int b){ return a > b ? a : b; }
@@ -13,25 +12,16 @@ static int crossSum(int *nums, int l, int m, int r){
 }
 
 static int solve(int *nums, int l, int r){
-    if (l == r) return nums[l];
+    if (l == r) return nums[l];           // base
     int m = l + (r - l)/2;
     int L = solve(nums, l, m);
     int R = solve(nums, m+1, r);
-    int C = crossSum(nums, l, m, r);
+    int C = crossSum(nums, l, m, r);      // melhor cruzando o meio
     return max3(L, R, C);
 }
 
 int maxSubArray(int* nums, int numsSize) {
+    // LeetCode garante numsSize >= 1, mas protegemos:
+    if (numsSize <= 0) return 0;
     return solve(nums, 0, numsSize-1);
 }
-
-#ifdef TEST
-int main(void){
-    int a[] = {-2,1,-3,4,-1,2,1,-5,4}; // 6
-    int b[] = {1};                     // 1
-    int c[] = {5,4,-1,7,8};            // 23
-    printf("%d\n", maxSubArray(a, 9));
-    printf("%d\n", maxSubArray(b, 1));
-    printf("%d\n", maxSubArray(c, 5));
-}
-#endif
